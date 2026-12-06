@@ -1,0 +1,153 @@
+/* The Locked Study — HUD styles. Local only, no network, no web fonts. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0c0a08; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f2e8d5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: #171208;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+}
+#scene { position: absolute; left: 0; top: 0; display: block; }
+#hotspots { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; }
+
+#topbar {
+  position: absolute; left: 0; top: 0; width: 1280px; height: 54px;
+  display: flex; align-items: center; gap: 24px;
+  padding: 0 20px;
+  background: linear-gradient(180deg, rgba(10, 7, 4, 0.92), rgba(10, 7, 4, 0.55) 78%, rgba(10, 7, 4, 0));
+  z-index: 5;
+}
+#game-title {
+  font-family: Georgia, serif; font-weight: bold; letter-spacing: 3px;
+  font-size: 21px; color: #ffd97a;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+#objective {
+  flex: 1; font-style: italic; font-size: 16px; color: #e8dcc2;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#progress {
+  font-size: 15px; letter-spacing: 1px; color: #cfe3ff;
+  border: 1px solid rgba(207, 227, 255, 0.45); border-radius: 20px;
+  padding: 5px 12px; background: rgba(8, 12, 22, 0.55); white-space: nowrap;
+}
+#progress-count { font-weight: bold; color: #ffffff; }
+
+/* Hotspot buttons: visible, glowing, clearly clickable. */
+.hotspot {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(12, 9, 5, 0.72);
+  border: 2px solid #ffd97a;
+  border-radius: 24px;
+  padding: 7px 14px 7px 9px;
+  color: #ffe9b0;
+  font-family: Georgia, serif; font-size: 16px; font-weight: bold; letter-spacing: 0.5px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 0 0 0 rgba(255, 217, 122, 0.55), 0 2px 10px rgba(0, 0, 0, 0.7);
+  animation: hotspot-pulse 2.2s ease-in-out infinite;
+  transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+  z-index: 4;
+}
+.hotspot:hover, .hotspot:focus-visible {
+  background: rgba(64, 46, 12, 0.92);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 22px rgba(255, 217, 122, 0.85), 0 4px 14px rgba(0, 0, 0, 0.8);
+  outline: none;
+}
+.hotspot:active { transform: scale(0.97); }
+.hotspot .dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6d8, #ffbf3f 60%, #b97f10);
+  box-shadow: 0 0 10px #ffd97a;
+  flex: none;
+}
+.hotspot.done { border-color: #8fd6a0; color: #d9f5df; animation: none; opacity: 0.92; }
+.hotspot.done .dot { background: radial-gradient(circle at 35% 35%, #eaffef, #4caf6d 60%, #1f6b38); box-shadow: 0 0 10px #8fd6a0; }
+.hotspot.locked { border-color: #9aa7bd; color: #d5deeb; }
+.hotspot.locked .dot { background: radial-gradient(circle at 35% 35%, #ffffff, #8fa3c0 60%, #4a5a75); box-shadow: 0 0 10px #b9c8e2; }
+@keyframes hotspot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 217, 122, 0.45), 0 2px 10px rgba(0, 0, 0, 0.7); }
+  50% { box-shadow: 0 0 0 9px rgba(255, 217, 122, 0), 0 0 18px rgba(255, 217, 122, 0.55), 0 2px 10px rgba(0, 0, 0, 0.7); }
+}
+
+#toast {
+  position: absolute; left: 50%; top: 66px; transform: translateX(-50%);
+  background: rgba(10, 8, 5, 0.88); border: 1px solid rgba(255, 217, 122, 0.6);
+  color: #ffe9b0; font-size: 17px; font-style: italic;
+  padding: 8px 18px; border-radius: 22px; z-index: 6;
+  opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
+  max-width: 900px; text-align: center;
+}
+#toast.show { opacity: 1; }
+
+#hud {
+  position: absolute; left: 0; bottom: 0; width: 1280px; height: 118px;
+  display: flex; gap: 14px; padding: 10px 16px 12px;
+  background: linear-gradient(0deg, rgba(8, 6, 3, 0.96) 55%, rgba(8, 6, 3, 0));
+  z-index: 5;
+}
+#dialogue {
+  flex: 1;
+  background: rgba(16, 12, 7, 0.88);
+  border: 1px solid rgba(255, 217, 122, 0.5);
+  border-left: 6px solid #ffd97a;
+  border-radius: 10px;
+  padding: 12px 18px;
+}
+#speaker {
+  font-size: 14px; letter-spacing: 2.5px; font-weight: bold; color: #ffd97a;
+  margin-bottom: 5px;
+}
+#line { font-size: 21px; line-height: 1.35; color: #fdf6e3; }
+#inventory {
+  width: 330px; flex: none;
+  background: rgba(16, 12, 7, 0.88);
+  border: 1px solid rgba(255, 217, 122, 0.5);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+#inventory-label {
+  font-size: 13px; letter-spacing: 2.5px; font-weight: bold; color: #ffd97a;
+  margin-bottom: 6px; text-align: center;
+}
+#slots { display: flex; gap: 10px; justify-content: center; }
+.slot {
+  width: 148px; height: 62px;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255, 217, 122, 0.08);
+  border: 1px solid rgba(255, 217, 122, 0.35);
+  border-radius: 8px; padding: 4px 8px;
+}
+.slot canvas { width: 52px; height: 52px; flex: none; }
+.slot .name { font-size: 15px; line-height: 1.15; color: #fdf6e3; font-weight: bold; }
+.slot .hint { font-size: 12px; color: #cbbd97; font-style: italic; }
+.slot.empty { opacity: 0.45; }
+.slot.empty .name { color: #9a8f74; font-weight: normal; font-style: italic; }
+#finale {
+  position: absolute; left: 0; top: 0; width: 1280px; height: 720px;
+  display: none; align-items: center; justify-content: center; z-index: 8;
+  background: rgba(8, 6, 2, 0.55); pointer-events: none;
+}
+#finale.show { display: flex; }
+#finale-card {
+  text-align: center; background: rgba(14, 10, 5, 0.94);
+  border: 2px solid #ffd97a; border-radius: 16px; padding: 30px 46px;
+  box-shadow: 0 0 50px rgba(255, 217, 122, 0.35);
+}
+#finale-card h1 { font-size: 34px; letter-spacing: 4px; color: #ffd97a; margin-bottom: 10px; }
+#finale-card p { font-size: 20px; font-style: italic; color: #fdf6e3; max-width: 640px; }

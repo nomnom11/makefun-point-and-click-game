@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Locked Study — A Point &amp; Click Mystery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="scene" width="1280" height="720"></canvas>
+    <div id="hotspots"></div>
+    <header id="topbar">
+      <div id="game-title">THE LOCKED STUDY</div>
+      <div id="objective">Find what the letter hides. The raven is watching.</div>
+      <div id="progress"><span id="progress-label">Clues</span> <span id="progress-count">0 / 4</span></div>
+    </header>
+    <div id="toast" aria-live="polite"></div>
+    <div id="finale">
+      <div id="finale-card">
+        <h1>CASE CLOSED</h1>
+        <p>The truth comes out at last.</p>
+      </div>
+    </div>
+    <footer id="hud">
+      <div id="dialogue">
+        <div id="speaker">DETECTIVE MARLOWE</div>
+        <div id="line">Rain on the glass, a cold lamp, and a letter I was never meant to read.</div>
+      </div>
+      <div id="inventory">
+        <div id="inventory-label">INVENTORY</div>
+        <div id="slots"></div>
+      </div>
+    </footer>
+  </div>
+  <script src="engine/scene-painter.js"></script>
+  <script src="engine/hotspot-engine.js"></script>
+  <script src="dialogue-memory.js"></script>
+  <script src="puzzles/story-puzzle.js"></script>
+  <script src="scenes/detective-scene.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
